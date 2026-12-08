@@ -1,8 +1,29 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/commerce-promotions-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.1.4-alpha - 2026-12-08
+
+### Security
+
+- Requires `phil/commerce-bundle` 0.5.5-alpha, whose payment webhook refuses a body declared too long before reading it,
+  and whose messages no longer copy a client address; earlier versions are no longer accepted.
+- Requires `phil/doctrine-behaviours` 0.3.2-alpha, whose `Tree::children()` and `Tree::descendants()` escape the
+  wildcards of the path they read under; earlier versions are no longer accepted.
+- Requires `phil/commerce-catalog-bundle` 0.1.4-alpha, which no longer accepts the versions of `phil/commerce-bundle`
+  before its security fix; earlier versions are no longer accepted.
+
+### Fixed
+
+- An exclusive promotion that gives something is now the only one the order gets: it stopped the promotions after it,
+  but kept those tried before it, and was weighed on what they left. A member discount of 10 % tried before an
+  exclusive 15.00 off from 100.00 gave an order of 110.00 its 11.00 alone, the exclusive one falling under its
+  minimum; the order now gets the 15.00 alone. The exclusive promotion is weighed on the lines before any promotion,
+  and none set aside clashes with it.
 
 ## 0.1.3-alpha - 2026-12-01
 
