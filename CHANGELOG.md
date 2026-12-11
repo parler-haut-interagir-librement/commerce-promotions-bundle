@@ -6,6 +6,23 @@ All notable changes to `phil/commerce-promotions-bundle` will be documented in t
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.5-alpha - 2026-12-11
+
+### Added
+
+- A margin floor (LS-08): `margin_floor`, off by default, sets the least margin a line keeps once its promotions are
+  stacked, on the discounted price and read from the catalogue's `ProductCosts`. `refuse` cuts the discounts back to
+  the floor, the last promotion first; `warn` keeps them, and `MarginFloor::breaches()` names the lines below it, with
+  what each comes to, its floor and its cost, for the till or the back office to warn. A line whose cost is unknown,
+  or in another currency, has no floor.
+
+### Changed
+
+- `PromotionProcessor` takes an optional `MarginFloor`, as its last argument.
+
+- Requires `phil/doctrine-behaviours` 0.4.0-alpha, released beside this version; earlier versions are no longer
+  accepted.
+
 ## 0.1.4-alpha - 2026-12-08
 
 ### Security

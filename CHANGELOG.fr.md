@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=5112436a3abb4492267802eddb0bbc25dbe0d2412dbc03d63374e1ce8924db30 -->
+<!-- phil-dev source-sha256=f8a4804c524d492742037dd289d2fe0a2fb3267d6c205cf4a1474f449dd72784 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,24 @@ Tous les changements notables de `phil/commerce-promotions-bundle` sont consign�
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.1.5-alpha - 2026-12-11
 
-La prochaine version est la 0.1.4-alpha.
+### Ajouté
+
+- Un plancher de marge (LS-08) : `margin_floor`, désactivé par défaut, fixe la marge la plus basse qu'une ligne garde
+  une fois ses promotions cumulées, sur le prix remisé et d'après les `ProductCosts` du catalogue. `refuse` ramène les
+  rabais au plancher, la dernière promotion d'abord ; `warn` les garde, et `MarginFloor::breaches()` nomme les lignes
+  sous le plancher, avec ce que chacune vaut, son plancher et son coût, pour que la caisse ou l'administration
+  avertisse. Une ligne dont le coût est inconnu, ou dans une autre devise, n'a pas de plancher.
+
+### Modifié
+
+- `PromotionProcessor` prend un `MarginFloor` facultatif, en dernier argument.
+
+- Exige `phil/doctrine-behaviours` 0.4.0-alpha, publiée en même temps que cette version ; les versions antérieures ne
+  sont plus acceptées.
+
+## 0.1.4-alpha - 2026-12-08
 
 ### Sécurité
 
