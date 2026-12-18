@@ -6,6 +6,22 @@ All notable changes to `phil/commerce-promotions-bundle` will be documented in t
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.0-alpha - 2026-12-18
+
+### Changed
+
+- Requires `phil/ddd` 0.1 instead of `phil/ddd-bundle`: the domain errors, identifiers and events of the bundle come
+  from `Phil\Ddd\…` (`DomainError`, `InvalidValue`…) instead of `Phil\DddBundle\Domain\…`, with no alias. An
+  application that catches them by their former names changes its `use`. The bundle still requires `phil/ddd-bundle`
+  0.5, the shared vocabulary of the bundles with a Domain layer, which requires `phil/ddd`.
+- Requires `phil/commerce-bundle` 0.6, the minor version released with it, and no earlier one.
+
+### Security
+
+- Requires `phil/commerce-catalog-bundle` 0.3.0-alpha, its latest security release; earlier versions are no longer
+  accepted.
+- Requires `phil/doctrine-behaviours` 0.4.1-alpha, its latest security release; earlier versions are no longer accepted.
+
 ## 0.2.0-alpha - 2026-12-16
 
 ### Added
