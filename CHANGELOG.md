@@ -6,6 +6,15 @@ All notable changes to `phil/commerce-promotions-bundle` will be documented in t
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.1-alpha - 2026-12-26
+
+### Changed
+
+- Accepts `phil/commerce-bundle` 0.7, the minor version its main branch opens, as well as 0.6.
+- The development requirements name `phil/bench`, which runs the benchmarks.
+- Requires `phil/commerce-catalog-bundle` 0.3.2-alpha, its latest security release, at least; earlier versions, which
+  accept a `phil/redirects-bundle` whose CSV export could run a cell as a formula, are no longer accepted.
+
 ## 0.3.0-alpha - 2026-12-18
 
 ### Changed
